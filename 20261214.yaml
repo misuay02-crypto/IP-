@@ -1,0 +1,33 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: "-柯℡4091-198.65.8.216"
+    type: vless
+    server: jintu.win
+    port: 443
+    uuid: "ff8d8fbc-3fa5-4ed6-8289-0f32da57be9a"
+    encryption: ""
+    udp: true
+    tls: true
+    network: tcp
+    packet-encoding: xudp
+    servername: "example.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "G_bw9uKy1NkBRM07vIvxt45jyWS5okRJCSp8BGvjYQU"
+      short-id: "85d32debe7ffc9d5"
+    smux:
+      enabled: false
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "-柯℡4091-198.65.8.216"
+      - DIRECT
+
+rules:
+  - MATCH,PROXY
